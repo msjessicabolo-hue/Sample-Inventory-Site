@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Cardland Inventory · Editable</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1e2a3a;
+    }
+
+    .app {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.2rem;
+    }
+
+    .title-section h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #1e3c5c, #0b1d2f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.2rem;
+    }
+
+    .title-section .subhead {
+      font-size: 1rem;
+      color: #4a627a;
+      font-weight: 500;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .subhead span {
+      background: #e2eaf3;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e3c5c;
+    }
+
+    .stats-badge {
+      background: white;
+      border-radius: 30px;
+      padding: 0.6rem 1.4rem;
+      box-shadow: 0 6px 14px rgba(0, 20, 40, 0.06);
+      font-weight: 600;
+      color: #1e3c5c;
+      border: 1px solid #d9e2ef;
+      font-size: 0.9rem;
+    }
+
+    .stats-badge i {
+      font-style: normal;
+      background: #1e3c5c;
+      color: white;
+      border-radius: 20px;
+      padding: 0.15rem 0.7rem;
+      margin-left: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    /* buttons */
+    .btn {
+      border: none;
+      border-radius: 40px;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #1e3c5c;
+      color: white;
+      box-shadow: 0 4px 10px -4px rgba(20, 50, 80, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #16304b;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid #cfddee;
+      color: #2e4b6b;
+    }
+
+    .btn-outline:hover {
+      background: #eaf1fa;
+      border-color: #a0bbd8;
+    }
+
+    .btn-danger {
+      background: #b13e1c;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #8e2f13;
+    }
+
+    .btn-success {
+      background: #1b7a4b;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #14603a;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 1px solid #cfddee;
+      border-radius: 40px;
+      padding: 0.65rem 1.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #2e4b6b;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tab-btn:hover {
+      background: #eaf1fa;
+      border-color: #a0bbd8;
+    }
+
+    .tab-btn.active {
+      background: #1e3c5c;
+      border-color: #1e3c5c;
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(20, 50, 80, 0.3);
+    }
+
+    .tab-btn .box-icon {
+      font-size: 1.1rem;
+    }
+
+    /* summary cards */
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .summary-card {
+      flex: 1 1 180px;
+      background: white;
+      border-radius: 24px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 20px -8px rgba(0, 30, 60, 0.12);
+      border: 1px solid #e3ecf7;
+      display: flex;
+      flex-direction: column;
+      transition: 0.1s;
+    }
+
+    .summary-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: #5b7899;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card .value {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #0b1d2f;
+      line-height: 1.2;
+    }
+
+    .summary-card .unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #607e9e;
+      margin-left: 0.35rem;
+    }
+
+    .summary-card.highlight {
+      background: linear-gradient(135deg, #1e3c5c 0%, #15304b 100%);
+      border-color: #1e3c5c;
+    }
+
+    .summary-card.highlight .label {
+      color: #b6d0ea;
+    }
+
+    .summary-card.highlight .value {
+      color: white;
+    }
+
+    .summary-card.highlight .unit {
+      color: #c9ddf2;
+    }
+
+    /* table container */
+    .table-wrapper {
+      background: white;
+      border-radius: 28px;
+      padding: 0.2rem 0 0.2rem 0;
+      box-shadow: 0 15px 30px -12px rgba(10, 30, 50, 0.18);
+      border: 1px solid #d9e4f0;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .inventory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 1200px;
+    }
+
+    .inventory-table th {
+      background: #f2f7fe;
+      color: #1e3c5c;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 1rem 1rem 0.9rem 1rem;
+      border-bottom: 2px solid #cbdae9;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .inventory-table td {
+      padding: 0.8rem 0.75rem;
+      border-bottom: 1px solid #e3eaf2;
+      vertical-align: middle;
+      color: #1e2e3e;
+    }
+
+    .inventory-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .inventory-table tr:hover td {
+      background-color: #f9fcff;
+    }
+
+    .item-code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-weight: 600;
+      color: #1b3f5e;
+      background: #e9f0f9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .description {
+      font-weight: 500;
+      max-width: 220px;
+      line-height: 1.4;
+      color: #1e2f40;
+      word-break: break-word;
+    }
+
+    .barcode {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: #5b7290;
+      background: #f0f4fa;
+      padding: 0.15rem 0.4rem;
+      border-radius: 12px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* editable cells */
+    .editable-input {
+      width: 70px;
+      padding: 0.3rem 0.4rem;
+      border: 1px solid #cbdae9;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      background: #fbfdff;
+      transition: 0.15s;
+      font-family: inherit;
+      color: #1e2e3e;
+    }
+
+    .editable-input:focus {
+      outline: none;
+      border-color: #1e3c5c;
+      box-shadow: 0 0 0 3px rgba(30, 60, 92, 0.12);
+      background: white;
+    }
+
+    .editable-input-sm {
+      width: 55px;
+    }
+
+    /* dynamic sale row controls */
+    .sale-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      align-items: flex-start;
+    }
+
+    .sale-row {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .sale-date-input {
+      width: 130px;
+      padding: 0.25rem 0.35rem;
+      border: 1px solid #cbdae9;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      background: #fbfdff;
+      font-family: inherit;
+      color: #1e2e3e;
+    }
+
+    .sale-date-input:focus {
+      outline: none;
+      border-color: #1e3c5c;
+    }
+
+    .sale-so-input {
+      width: 95px;
+      padding: 0.25rem 0.35rem;
+      border: 1px solid #cbdae9;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      background: #fbfdff;
+      font-family: monospace;
+      color: #1e2e3e;
+    }
+
+    .sale-so-input:focus {
+      outline: none;
+      border-color: #1e3c5c;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid #d0ddea;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #52718f;
+      transition: 0.15s;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: #e9f0f9;
+      border-color: #a0bbd8;
+    }
+
+    .icon-btn.danger {
+      color: #b13e1c;
+      border-color: #f0d0c4;
+    }
+
+    .icon-btn.danger:hover {
+      background: #ffe6de;
+      border-color: #e0a894;
+    }
+
+    .icon-btn.add {
+      color: #1b7a4b;
+      border-color: #c4e0d0;
+    }
+
+    .icon-btn.add:hover {
+      background: #e3f5eb;
+      border-color: #8fc9a8;
+    }
+
+    .stock-display {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      display: inline-block;
+      min-width: 40px;
+      text-align: center;
+      background: #e6f0fb;
+      color: #15415f;
+    }
+
+    .stock-display.low {
+      background: #ffe6de;
+      color: #b13e1c;
+    }
+
+    .stock-display.zero {
+      background: #ffd9d9;
+      color: #a12424;
+    }
+
+    .sold-qty-display {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3c5c;
+      background: #e9f0f9;
+      padding: 0.15rem 0.6rem;
+      border-radius: 16px;
+      display: inline-block;
+    }
+
+    .empty-note {
+      color: #9aaec3;
+      font-style: italic;
+      font-size: 0.75rem;
+    }
+
+    .footer-note {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      color: #68809a;
+      font-size: 0.75rem;
+      align-items: center;
+      padding: 0 0.2rem;
+    }
+
+    .save-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: #1b7a4b;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .save-indicator.show {
+      opacity: 1;
+    }
+
+    /* toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e3c5c;
+      color: white;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px -8px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1000;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: #8e2f13;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- header -->
+    <div class="header">
+      <div class="title-section">
+        <h1>📦 Cardland Inventory 2026</h1>
+        <div class="subhead">
+          Greeting Cards · Boxes #1–#4
+          <span id="activeBoxLabel">BOX #1</span>
+        </div>
+      </div>
+      <div class="stats-badge">
+        Total received <span id="globalReceived">0</span> · Sold <span id="globalSold">0</span>
+      </div>
+    </div>
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-primary" id="btnAddItem">
+          <span>＋</span> Add New Item
+        </button>
+        <button class="btn btn-outline" id="btnExport">
+          <span>⬇</span> Export JSON
+        </button>
+        <button class="btn btn-outline" id="btnImport">
+          <span>⬆</span> Import JSON
+        </button>
+        <input type="file" id="fileImport" accept=".json" style="display:none" />
+        <button class="btn btn-danger" id="btnReset">
+          <span>↺</span> Reset to Original
+        </button>
+      </div>
+      <div>
+        <span class="save-indicator" id="saveIndicator">✓ Saved</span>
+      </div>
+    </div>
+
+    <!-- tabs -->
+    <div class="tabs" id="tabsContainer"></div>
+
+    <!-- summary cards -->
+    <div class="summary-row" id="summaryRow">
+      <div class="summary-card">
+        <div class="label">📥 Received (box)</div>
+        <div class="value" id="boxReceived">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">📤 Sold (box)</div>
+        <div class="value" id="boxSold">0</div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="label">📦 Remaining stock</div>
+        <div class="value" id="boxRemaining">0</div>
+      </div>
+    </div>
+
+    <!-- main table -->
+    <div class="table-wrapper" id="tableWrapper">
+      <table class="inventory-table" id="inventoryTable">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-note">
+      <span>✏️ Party Centre LLC Cardland Inventory as of 2026</span>
+      <span>📋 Made by JESSICA SANTOS BOLO</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ============================================================
+    //  ORIGINAL DATA (baseline for reset)
+    // ============================================================
+    const ORIGINAL_DATA = {
+      'BOX #1': {
+        label: 'BOX #1',
+        items: [
+          { itemCode: 'K366', description: 'ANNIVERSARY WITH LOVE', barcode: '5052818044689', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'M120', description: 'One I Love', barcode: '5052818036097', remainingQty: 4, receivedQty: 6, dateSold: ['July 20, 2024', 'October 27, 2025'], so: ['SO33326', 'SO37831'], soldQty: 2 },
+          { itemCode: '1619', description: 'BIRTHDAY FOR MY BOYFRIEND', barcode: '5034695161901', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '1548', description: 'BIRTHDAY FOR A BEAUTIFUL GIRLFRIEND', barcode: '5034695154804', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '3288', description: 'THINKING OF YOU MOUNTAINS', barcode: '5034695328809', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '6359', description: 'BABY GIRL CONGRATULATIONS', barcode: '5034695635907', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '6360', description: 'BABY BOY CONGRATULATIONS', barcode: '5034695636003', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '8144', description: 'BIRTHDAY BRILLIANT BROTHER', barcode: '5034695814401', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '8154', description: 'BIRTHDAY BEST MUM', barcode: '5034695815408', remainingQty: 5, receivedQty: 6, dateSold: ['2025-03-17'], so: ['SO36138'], soldQty: 1 },
+          { itemCode: '9132', description: 'BIRTHDAY FANTASTIC SON', barcode: '5034695913203', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'S5652', description: 'MD HAPPY MOTHERS DAY LOVE', barcode: '5034695565204', remainingQty: 5, receivedQty: 6, dateSold: ['2025-03-26'], so: ['SO36179'], soldQty: 1 },
+          { itemCode: 'A10375', description: 'BIRTHDAY SOME ONE SPECIAL', barcode: '5053349103753', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A11481', description: 'MALE', barcode: '5053349114810', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A11784', description: 'BIRTHDAY SISTER', barcode: '5053349117842', remainingQty: 5, receivedQty: 6, dateSold: ['2023-09-28'], so: ['SO29191'], soldQty: 1 },
+          { itemCode: 'C80783', description: 'BIRTHDAY WISHING', barcode: '5053349807835', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C80784', description: 'BIRTHDAY CELEBRATE', barcode: '5053349807842', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C80787', description: 'ANNIVERSARY ON YOUR WITH LOVE', barcode: '5053349807873', remainingQty: 5, receivedQty: 6, dateSold: ['2025-09-09'], so: ['SO37222'], soldQty: 1 },
+          { itemCode: 'NHC012', description: 'Anniversary Wife Love', barcode: '5052818035151', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '346796', description: 'FAREWELL GOODBYE', barcode: '5016061868881', remainingQty: 4, receivedQty: 12, dateSold: ['June 03, 2024','June 18, 2024','August 21, 2024','November 12, 2024','January 15, 2025','April 15, 2025','April 16, 2025','May 12, 2025'], so: ['SO32871','SO33367','SO33497','SO59392','SO35465','SO36348','SO36332','SO36629'], soldQty: 8 },
+          { itemCode: '633040', description: 'BIRTHDAY MALE', barcode: '5015862556836', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '669496', description: 'BIRTHDAY DAUGHTER LOVE', barcode: '5034934592046', remainingQty: 5, receivedQty: 6, dateSold: ['2026-09-03'], so: ['SO39102'], soldQty: 1 },
+          { itemCode: '671033', description: 'BIRTHDAY TO MY HUSBAND', barcode: '5016061898307', remainingQty: 5, receivedQty: 6, dateSold: ['2025-08-18'], so: ['SO37116'], soldQty: 1 },
+          { itemCode: '677856', description: 'ED CARDS BABY GIRL', barcode: '5029376594161', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '677857', description: 'ED CARDS BABY BOY', barcode: '5029376594178', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '736478', description: 'BIRTHDAY FOR A FABULOUS FRIEND', barcode: '5034934670041', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: '737282', description: 'BIRTHDAY SPECIAL FRIEND BUTTERFLY', barcode: '5029376602187', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 }
+        ]
+      },
+      'BOX #2': {
+        label: 'BOX #2',
+        items: [
+          { itemCode: 'A10840', description: 'Thank You Big', barcode: '5053349108406', remainingQty: 4, receivedQty: 6, dateSold: ['March 21, 2025','January 19, 2026'], so: ['SO36163','SO38435'], soldQty: 2 },
+          { itemCode: 'A10913', description: 'ED SORRY WILL MISSED LARGE', barcode: '5053349109137', remainingQty: 21, receivedQty: 36, dateSold: ['July 18, 2023','August 31, 2023','May 20, 2024','May 25, 2024','May 25, 2024','July 02, 2024','July 09, 2024','July 09, 2024','January 15, 2025','September 16, 2025','November 25, 2025','January 19, 2026'], so: ['SO28578','SO28272','SO32640','SO32734','SO32783','SO33165','SO33228','SO33411','SO35466','SO37262','SO38200','SO35435'], soldQty: 15 },
+          { itemCode: 'A10919', description: 'CONGRATULATIONS PAINTED TEXT L3', barcode: '5053349109199', remainingQty: 5, receivedQty: 6, dateSold: ['2026-10-14'], so: ['SO39338'], soldQty: 1 },
+          { itemCode: 'A11118', description: 'ED Good bye Miss You Very Much', barcode: '5053349111185', remainingQty: 18, receivedQty: 18, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A11119', description: 'Get Well Soon Big', barcode: '5053349111192', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A11120', description: 'Good Luck Big', barcode: '5053349111208', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A11127', description: 'ED CONGRATULATIONS LARGE', barcode: '5053349111277', remainingQty: 4, receivedQty: 6, dateSold: ['November 15, 2024','July 30, 2025'], so: ['SO34834','SO37073'], soldQty: 2 },
+          { itemCode: 'A11189', description: 'ED BABY BOY LARGE', barcode: '5053349111895', remainingQty: 3, receivedQty: 6, dateSold: ['October 13, 2025','January 19, 2026','May 17, 2026'], so: ['SO37465','SO38432','SO38828'], soldQty: 2 },
+          { itemCode: 'A11190', description: 'ED BABY GIRL LARGE', barcode: '5053349111901', remainingQty: 4, receivedQty: 6, dateSold: ['July 30, 2025','October 04, 2025','May 17, 2026'], so: ['SO37073','SO37371'], soldQty: 3 },
+          { itemCode: 'A11195', description: 'ED WEDDING HEARTS LARGE', barcode: '5053349111956', remainingQty: 3, receivedQty: 6, dateSold: ['August 25, 2023','September 24, 2024','October 24, 2024'], so: ['SO28759','SO33783','SO34284'], soldQty: 3 },
+          { itemCode: 'A11354', description: 'G/BYE & G/LUCK TEXT STARS L3', barcode: '5053349113547', remainingQty: 16, receivedQty: 30, dateSold: ['September 19, 2023','March 25, 2024','May 11, 2024','July 09, 2024','August 23, 2024','October 31, 2024','November 15, 2024','April 16, 2025','June 12, 2025','September 15, 2025','November 25, 2025'], so: ['SO28938','SO32223','SO32465','SO33246','SO33519','SO34150','SO34792','SO36342','SO36870','SO37262','SO38200'], soldQty: 14 },
+          { itemCode: 'A11373', description: 'RETIREMENT ALL OVER TEXT L3', barcode: '5053349113738', remainingQty: 5, receivedQty: 12, dateSold: ['March 30, 2024','July 09, 2024','July 23, 2024','November 15, 2024','June 21, 2025','July 05, 2025','September 09, 2025'], so: ['SO32240','SO33291','SO33387','SO34686','SO36903','SO36974','SO37147'], soldQty: 7 },
+          { itemCode: 'A11475', description: 'ED HAPPY BIRTHDAY TO YOU LARGE', barcode: '5053349114759', remainingQty: 10, receivedQty: 18, dateSold: ['September 07, 2024','January 15, 2024','March 17, 2025','April 12, 2025','May 26, 2025','October 04, 2025','November 25, 2025','October 14, 2026'], so: ['SO33620','SO35466','SO36142','SO36298','SO36752','SO37371','SO38200','SO39338'], soldQty: 8 },
+          { itemCode: 'A12033', description: 'ED GOOD BYE AND GOOD LUCK STAR LARGE', barcode: '5053349120330', remainingQty: 16, receivedQty: 24, dateSold: ['June 10, 2024','July 03, 2024','November 15, 2024','November 25, 2024','March 17, 2025','August 16, 2025','September 16, 2025','November 25, 2025'], so: ['SO32895','SO33193','SO34834','SO34953','SO36142','SO37113','SO37262','SO38200'], soldQty: 8 },
+          { itemCode: 'A25047', description: 'ED FROM ALL OF US LARGE', barcode: '5053349250471', remainingQty: 2, receivedQty: 6, dateSold: ['May 11, 2024','September 07, 2024','March 21, 2025','October 14, 2026'], so: ['SO32465','SO33620','SO36163','SO39338'], soldQty: 4 },
+          { itemCode: 'A30293', description: '', barcode: '', remainingQty: 11, receivedQty: 1, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81002', description: 'BIG HUGS BIRTHDAY CAKE TEXT L3', barcode: '5053349810026', remainingQty: 13, receivedQty: 18, dateSold: ['January 15, 2025','March 17, 2025','May 26, 2025','October 04, 2025','October 14, 2026'], so: ['SO35466','SO36142','SO36752','SO37371','SO39338'], soldQty: 5 },
+          { itemCode: 'A11191', description: 'ED GOODBYE FROM ALL OF US LARGE', barcode: '5053349111918', remainingQty: 0, receivedQty: 45, dateSold: ['July 11, 2023','August 01, 2023','August 07, 2023','August 07, 2023','August 14, 2023','August 18, 2023','August 18, 2023','September 03, 2023','September 19, 2023','December 14, 2023','January 06, 2024','April 30, 2024','May 10, 2024','June 01, 2024','June 02, 2024','June 24, 2024','June 25, 2024','June 27, 2024','June 29, 2024','July 04, 2024','July 18, 2024','July 22, 2024','August 05, 2024','August 10, 2024','August 21, 2024','August 22, 2024','October 04, 2024','November 07, 2024','November 12, 2024','November 13, 2024','January 15, 2025','January 24, 2025','January 28, 2025','March 17, 2025','April 15, 2025','April 16, 2025','April 28, 2025','April 29, 2025','May 10, 2025'], so: ['SO28610','SO28701','SO28731','SO28732','SO28772','SO28812','SO28813','SO28938','SO29123','SO30982','SO31342','SO32465','SO32605','SO32895','SO32915','SO33191','SO33211','SO33230','SO33251','SO33291','SO33367','SO33385','SO33437','SO33459','SO33502','SO33519','SO33958','SO34733','SO34816','SO34834','SO35466','SO35546','SO35607','SO36142','SO36332','SO36348','SO36526','SO33528','SO36629'], soldQty: 45 }
+        ]
+      },
+      'BOX #3': {
+        label: 'BOX #3',
+        items: [
+          { itemCode: 'A11976', description: 'ED ON YOUR WEDDING DAY LARGE', barcode: '5053349119761', remainingQty: 5, receivedQty: 6, dateSold: ['2025-03-03'], so: ['SO35894'], soldQty: 1 },
+          { itemCode: 'A12029', description: 'ED SORRY YOU ARE LEAVING BALOONS LARGE', barcode: '5053349120293', remainingQty: 3, receivedQty: 6, dateSold: ['May 20, 2024','November 15, 2024','November 25, 2024'], so: ['SO32640','SO34834','SO34953'], soldQty: 3 },
+          { itemCode: 'A12032', description: 'ED SO SORRY YOU ARE LEAVING LARGE', barcode: '5053349120323', remainingQty: 25, receivedQty: 30, dateSold: ['June 14, 2024','June 14, 2024','July 03, 2024','July 09, 2024','July 09, 2024'], so: ['SO33032','SO33032','SO33193','SO33228','SO33228'], soldQty: 5 },
+          { itemCode: 'A12034', description: 'ED Time To Say Good Bye', barcode: '5053349120347', remainingQty: 12, receivedQty: 12, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'A12036', description: 'THANK YOU EVER SO MUCH', barcode: '5053349120361', remainingQty: 11, receivedQty: 12, dateSold: ['2024-12-14'], so: ['SO35100'], soldQty: 1 },
+          { itemCode: 'A12037', description: 'ED THANK YOU TERRAZZO LARGE', barcode: '5053349120378', remainingQty: 4, receivedQty: 6, dateSold: ['December 14, 2024','March 13, 2026'], so: ['SO35100','SO38611'], soldQty: 2 },
+          { itemCode: 'A30773', description: 'ED FEMALE BIRTHDAY BOUQUET LARGE', barcode: '5053349307731', remainingQty: 16, receivedQty: 18, dateSold: ['May 26, 2025','October 14, 2026'], so: ['SO37033','SO39338'], soldQty: 2 },
+          { itemCode: 'A30774', description: 'ED FEMALE BIRTHDAY BALLONS LARGE', barcode: '5053349307748', remainingQty: 0, receivedQty: 6, dateSold: ['March 17, 2025','April 12, 2025','May 05, 2025','September 12, 2025','September 19, 2025','October 14, 2026'], so: ['SO36142','SO36298','SO36577','SO36752','SO37242','SO39338'], soldQty: 6 },
+          { itemCode: 'A30775', description: 'ED FEMALE BIRTHDAY TO YOU LARGE', barcode: '5053349307755', remainingQty: 1, receivedQty: 6, dateSold: ['March 08, 2025','March 17, 2025','July 19, 2025','November 25, 2025','October 14, 2026'], so: ['SO36025','SO36142','SO37033','SO38200','SO39338'], soldQty: 5 },
+          { itemCode: 'A30776', description: 'ED MALE BIRTHDAY STRIPS LARGE', barcode: '5053349307762', remainingQty: 1, receivedQty: 6, dateSold: ['January 15, 2025','May 26, 2025','October 04, 2025','November 25, 2025','October 14, 2026'], so: ['SO35466','SO36752','SO37371','SO38200','SO39338338'], soldQty: 5 },
+          { itemCode: 'A30777', description: 'ED MALE BIRTHDAY STAR LARGE', barcode: '5053349307779', remainingQty: 1, receivedQty: 6, dateSold: ['January 15, 2025','May 26, 2025','October 04, 2025','November 25, 2025','October 14, 2026'], so: ['SO35466','SO36752','SO37371','SO38200','SO39338'], soldQty: 5 },
+          { itemCode: 'A30778', description: 'ED MALE BIRTHDAY COLOUR STRIPS LARGE', barcode: '5053349307786', remainingQty: 15, receivedQty: 18, dateSold: ['May 26, 2025','November 25, 2025','October 14, 2026'], so: ['SO36752','SO38200','SO39338'], soldQty: 3 },
+          { itemCode: 'C80998', description: 'ED HAPPY BIRTHDAY ON WHITE LARGE', barcode: '5053349809983', remainingQty: 0, receivedQty: 6, dateSold: ['January 15, 2025','March 17, 2025','May 26, 2025','October 04, 2025','November 25, 2025','October 14, 2026'], so: ['SO35466','SO36142','SO36752','SO37371','SO38200','SO39338'], soldQty: 6 },
+          { itemCode: 'C81003', description: 'ED MUM BIRTHDAY WITH LOVE LARGE', barcode: '5053349810033', remainingQty: 5, receivedQty: 6, dateSold: ['2024-05-13'], so: ['SO32543'], soldQty: 1 },
+          { itemCode: 'C81004', description: 'ED DAD BIRTHDAY STAR LARGE', barcode: '5053349810040', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81005', description: 'ED SON BIRTHDAY BEST LARGE', barcode: '5053349810057', remainingQty: 5, receivedQty: 6, dateSold: ['2026-09-03'], so: ['SO39104'], soldQty: 1 },
+          { itemCode: 'C81006', description: 'ED DAUGHTER BIRTHDAY JUST FOR YOU LARGE', barcode: '5053349810064', remainingQty: 2, receivedQty: 6, dateSold: ['September 28, 2024','January 21, 2025','January 28, 2025','September 03, 2026'], so: ['SO33745','SO35508','SO35594','SO39104'], soldQty: 4 },
+          { itemCode: 'C81007', description: 'ED HUSBAND BIRTHDAY LOVING LARGE', barcode: '5053349810071', remainingQty: 5, receivedQty: 6, dateSold: ['2024-12-07'], so: ['SO34999'], soldQty: 1 },
+          { itemCode: 'C81008', description: 'ED WIFE BIRTHDAY VERY SPECIAL LARGE', barcode: '5053349810088', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C810013', description: 'ED HAPPY BIRTHDAY ON BLUE LARGE', barcode: '5053349810019', remainingQty: 12, receivedQty: 12, dateSold: '', so: '', soldQty: 0 }
+        ]
+      },
+      'BOX #4': {
+        label: 'BOX #4',
+        items: [
+          { itemCode: 'C81009', description: 'HUGE HUGS BIRTHDAY FLOWERS PINL7', barcode: '5053349810095', remainingQty: 2, receivedQty: 6, dateSold: ['July 10, 2023','May 07, 2025','June 11, 2026','August 10, 2026'], so: ['SO28559','SO36598','SO38914','SO39052'], soldQty: 4 },
+          { itemCode: 'C81010', description: 'HUGE HUGS BIRTHDAY FLOWERS AQUL7', barcode: '5053349810101', remainingQty: 4, receivedQty: 6, dateSold: ['February 17, 2024','February 19, 2025','April 12, 2025','June 11, 2026'], so: ['SO31886','SO35851','SO36298','SO38914'], soldQty: 4 },
+          { itemCode: 'C81011', description: 'HUGE HUGS BIRTHDAY TEXT ON BLUL7', barcode: '5053349810118', remainingQty: 18, receivedQty: 24, dateSold: ['February 17, 2024','June 10, 2024','August 22, 2024','September 07, 2024','January 11, 2025','September 11, 2025'], so: ['SO31923','SO32977','SO33509','SO33620','SO35349','SO37238'], soldQty: 6 },
+          { itemCode: 'C81012', description: 'HUGE HUGS BIRTHDAY CANDLES L7', barcode: '5053349810125', remainingQty: 16, receivedQty: 18, dateSold: ['April 12, 2025','September 11, 2025'], so: ['SO36298','SO37238'], soldQty: 2 },
+          { itemCode: 'C81013', description: 'HUGE HUGS MUM PINK HEART L7', barcode: '5053349810132', remainingQty: 3, receivedQty: 6, dateSold: ['February 08, 2025','November 06, 2025','May 03, 2026'], so: ['SO35738','SO37831','SO38789'], soldQty: 3 },
+          { itemCode: 'C81014', description: 'HUGE HUGS DAD BRIGHT TEXT L7', barcode: '5053349810149', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81015', description: 'HUGE HUGS HUSBAND HEARTS BURSTL7', barcode: '5053349810156', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81016', description: 'HUGE HUGS WIFE ALLOVER HEARTS L7', barcode: '5053349810163', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81017', description: 'HUGE HUGS ONE I LOVE TEXT RED L7', barcode: '5053349810170', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81018', description: 'HUGE HUGS WEDDING HAPPY COUPLEL7', barcode: '5053349810187', remainingQty: 2, receivedQty: 6, dateSold: ['April 01, 2025','July 30, 2025','October 21, 2025','October 01, 2026'], so: ['SO36222','SO37073','SO37616','SO39222'], soldQty: 4 },
+          { itemCode: 'C81019', description: 'HUGE HUGS CONGRATS BALLOONS REL7', barcode: '5053349810194', remainingQty: 5, receivedQty: 6, dateSold: ['2024-11-15'], so: ['SO34841'], soldQty: 1 },
+          { itemCode: 'C81020', description: 'HUGE HUGS LEAVING TEXT ON NAVYL7', barcode: '5053349810200', remainingQty: 4, receivedQty: 25, dateSold: ['August 31, 2023','February 17, 2024','February 17, 2024','May 25, 2024','May 30, 2025','June 10, 2024','November 30, 2024','December 14, 2024','January 25, 2025','May 15, 2025','July 01, 2025','July 30, 2025','September 11, 2025','September 23, 2025','January 19, 2026','January 26, 2026','June 20, 2026','August 17, 2026','October 19, 2026'], so: ['SO28133','SO31930','SO31903','SO32734','SO32752','SO32906','SO34840','SO35095','SO35382','SO36657','SO36978','SO37073','SO37236','SO37297','SO38435','SO38459','SO38935','SO39072','SO39392'], soldQty: 20 },
+          { itemCode: 'C81021', description: 'HUGE HUGS GOODBYE & GOOD LUCK L7', barcode: '5053349810217', remainingQty: 0, receivedQty: 36, dateSold: ['August 31, 2023','September 19, 2023','January 27, 2024','February 3, 2024','February 10, 2024','February 22, 2024','June 14, 2024','June 22, 2024','July 03, 2024','July 03, 2024','July 09, 2024','July 09, 2024','August 30, 2024','September 18, 2024','September 24, 2024','November 09, 2024','November 15, 2024','November 15, 2024','November 25, 2024','November 25, 2024','January 18, 2025','January 18, 2025','March 08, 2025','April 21, 2025','June 14, 2025','June 14, 2025','June 21, 2025','July 03, 2025','July 05, 2025','August 13, 2025','September 09, 2025','September 19, 2025','September 23, 2025'], so: ['SO28863','SO28939','SO31578','SO31678','SO31845','SO31578','SO33047','SO33116','SO33186','SO33191','SO33228','SO33251','SO33542','SO33542','SO33788','SO34717','SO34767','SO34717','SO34953','SO34982','SO35465','SO35479','SO36041','SO36367','SO36858','SO36865','SO36934','SO36947','SO36978','SO37080','SO37219','SO37236','SO37293'], soldQty: 36 },
+          { itemCode: 'C81022', description: 'HUGE HUGS SORRY FLOWERS BUNCH L7', barcode: '5053349810224', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81023', description: 'HUGE HUGS THANK YOU BIG TEXT L7', barcode: '5053349810231', remainingQty: 8, receivedQty: 24, dateSold: ['February 17, 2024','February 17, 2024','May 25, 2024','June 03, 2024','September 11, 2024','September 24, 2024','November 09, 2024','January 02, 2025','June 10, 2025','September 01, 2025','September 08, 2025','October 19, 2026'], so: ['SO31930','SO31903','SO32756','SO32822','SO33788','SO34731','SO34725','SO35082','SO36858','SO37171','SO37219','SO39392'], soldQty: 16 },
+          { itemCode: 'C81024', description: 'HUGE HUGS AGE 50 NUMBER YELLOWL7', barcode: '5053349810248', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81025', description: 'ED AGE BIRTHDAY 60 AQUA BIG', barcode: '5053349810255', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81026', description: 'ED AGE BIRTHDAY 70 ORANGE BIG', barcode: '5053349810262', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 },
+          { itemCode: 'C81027', description: 'ED AGE BIRTHDAY 80 MINT BIG', barcode: '5053349810279', remainingQty: 6, receivedQty: 6, dateSold: '', so: '', soldQty: 0 }
+        ]
+      }
+    };
+
+    // ============================================================
+    //  STATE
+    // ============================================================
+    const STORAGE_KEY = 'cardland_inventory_2026_v1';
+    let inventoryData = {};     // current mutable data
+    let activeBoxKey = 'BOX #1';
+
+    // ============================================================
+    //  HELPERS
+    // ============================================================
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadFromStorage() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          return JSON.parse(stored);
+        }
+      } catch (e) {
+        console.warn('Failed to load from storage', e);
+      }
+      return null;
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(inventoryData));
+        showSaveIndicator();
+      } catch (e) {
+        console.warn('Failed to save to storage', e);
+        showToast('⚠ Could not save to browser storage', true);
+      }
+    }
+
+    let saveTimer = null;
+    function showSaveIndicator() {
+      const el = document.getElementById('saveIndicator');
+      el.classList.add('show');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 1500);
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.toggle('error', isError);
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Convert dates/sos to arrays for editing
+    function normalizeSales(item) {
+      let dates = item.dateSold;
+      let sos = item.so;
+      if (!Array.isArray(dates)) {
+        dates = dates ? [dates] : [];
+      }
+      if (!Array.isArray(sos)) {
+        sos = sos ? [sos] : [];
+      }
+      // Ensure equal length
+      const len = Math.max(dates.length, sos.length);
+      while (dates.length < len) dates.push('');
+      while (sos.length < len) sos.push('');
+      return { dates, sos };
+    }
+
+    function computeBoxSums(boxKey) {
+      const items = inventoryData[boxKey]?.items || [];
+      let received = 0, sold = 0, remaining = 0;
+      items.forEach(item => {
+        received += Number(item.receivedQty) || 0;
+        sold += Number(item.soldQty) || 0;
+        remaining += Number(item.remainingQty) || 0;
+      });
+      return { received, sold, remaining };
+    }
+
+    function computeGlobalSums() {
+      let totalReceived = 0, totalSold = 0;
+      Object.keys(inventoryData).forEach(boxKey => {
+        const s = computeBoxSums(boxKey);
+        totalReceived += s.received;
+        totalSold += s.sold;
+      });
+      return { totalReceived, totalSold };
+    }
+
+    // ============================================================
+    //  RENDER
+    // ============================================================
+    function renderTabs() {
+      const container = document.getElementById('tabsContainer');
+      const boxKeys = Object.keys(inventoryData);
+      container.innerHTML = boxKeys.map(key => `
+        <button class="tab-btn ${key === activeBoxKey ? 'active' : ''}" data-box="${key}">
+          <span class="box-icon">📦</span> ${inventoryData[key].label}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBoxKey = btn.getAttribute('data-box');
+          container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAll();
+        });
+      });
+    }
+
+    function renderSummary() {
+      const sums = computeBoxSums(activeBoxKey);
+      document.getElementById('boxReceived').innerText = sums.received;
+      document.getElementById('boxSold').innerText = sums.sold;
+      document.getElementById('boxRemaining').innerText = sums.remaining;
+
+      const global = computeGlobalSums();
+      document.getElementById('globalReceived').innerText = global.totalReceived;
+      document.getElementById('globalSold').innerText = global.totalSold;
+
+      document.getElementById('activeBoxLabel').innerText = inventoryData[activeBoxKey].label;
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      const box = inventoryData[activeBoxKey];
+      const items = box.items;
+
+      thead.innerHTML = `
+        <tr>
+          <th>ITEM CODE</th>
+          <th>DESCRIPTION</th>
+          <th>BARCODE</th>
+          <th>REMAINING QTY</th>
+          <th>RECEIVED QTY</th>
+          <th>SOLD QTY</th>
+          <th>SALES RECORDS (DATE / SO#)</th>
+          <th></th>
+        </tr>
+      `;
+
+      tbody.innerHTML = items.map((item, idx) => {
+        const { dates, sos } = normalizeSales(item);
+        const remainingClass = item.remainingQty === 0 ? 'zero' : (item.remainingQty <= 3 ? 'low' : '');
+
+        // Build sale rows HTML
+        let saleRowsHtml = '';
+        const rowCount = Math.max(dates.length, 1);
+        for (let i = 0; i < rowCount; i++) {
+          const d = dates[i] || '';
+          const s = sos[i] || '';
+          saleRowsHtml += `
+            <div class="sale-row" data-sale-index="${i}">
+              <input type="text" class="sale-date-input" placeholder="Date" value="${escapeAttr(d)}"
+                     data-field="saleDate" data-item="${idx}" data-idx="${i}" />
+              <input type="text" class="sale-so-input" placeholder="SO #" value="${escapeAttr(s)}"
+                     data-field="saleSo" data-item="${idx}" data-idx="${i}" />
+              <button class="icon-btn danger remove-sale" data-item="${idx}" data-idx="${i}" title="Remove sale">✕</button>
+            </div>
+          `;
+        }
+
+        return `
+          <tr>
+            <td>
+              <input type="text" class="editable-input editable-input-sm" value="${escapeAttr(item.itemCode || '')}"
+                     data-field="itemCode" data-item="${idx}" style="width:80px;" />
+            </td>
+            <td>
+              <input type="text" class="editable-input" value="${escapeAttr(item.description || '')}"
+                     data-field="description" data-item="${idx}" style="width:180px; text-align:left;" />
+            </td>
+            <td>
+              <input type="text" class="editable-input" value="${escapeAttr(item.barcode || '')}"
+                     data-field="barcode" data-item="${idx}" style="width:130px; text-align:left; font-size:0.75rem;" />
+            </td>
+            <td>
+              <input type="number" class="editable-input" value="${item.remainingQty}"
+                     data-field="remainingQty" data-item="${idx}" min="0" style="width:60px;" />
+            </td>
+            <td>
+              <input type="number" class="editable-input" value="${item.receivedQty}"
+                     data-field="receivedQty" data-item="${idx}" min="0" style="width:60px;" />
+            </td>
+            <td>
+              <input type="number" class="editable-input" value="${item.soldQty}"
+                     data-field="soldQty" data-item="${idx}" min="0" style="width:60px;" />
+            </td>
+            <td>
+              <div class="sale-controls" data-sale-controls="${idx}">
+                ${saleRowsHtml}
+                <button class="icon-btn add add-sale" data-item="${idx}" title="Add sale record">＋</button>
+              </div>
+            </td>
+            <td>
+              <button class="icon-btn danger delete-item" data-item="${idx}" title="Delete entire item" style="width:28px;height:28px;">🗑</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Attach event listeners
+      attachTableEvents();
+    }
+
+    function escapeAttr(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ============================================================
+    //  TABLE EVENT HANDLING (delegated)
+    // ============================================================
+    function attachTableEvents() {
+      const tbody = document.getElementById('tableBody');
+
+      // Remove old listeners by cloning? No — use event delegation on tbody
+      // We'll attach one listener to tbody and remove previous via a flag
+      if (tbody._listener) {
+        tbody.removeEventListener('input', tbody._listener);
+        tbody.removeEventListener('click', tbody._clickListener);
+      }
+
+      // Input handler for editable fields
+      const inputHandler = (e) => {
+        const target = e.target;
+        if (!target.classList.contains('editable-input') && !target.classList.contains('sale-date-input') && !target.classList.contains('sale-so-input')) return;
+
+        const itemIdx = parseInt(target.dataset.item, 10);
+        const field = target.dataset.field;
+        const saleIdx = target.dataset.idx !== undefined ? parseInt(target.dataset.idx, 10) : null;
+
+        if (isNaN(itemIdx)) return;
+        const item = inventoryData[activeBoxKey].items[itemIdx];
+        if (!item) return;
+
+        if (field === 'saleDate' || field === 'saleSo') {
+          const { dates, sos } = normalizeSales(item);
+          if (field === 'saleDate') {
+            dates[saleIdx] = target.value;
+            item.dateSold = dates;
+          } else {
+            sos[saleIdx] = target.value;
+            item.so = sos;
+          }
+        } else if (field === 'remainingQty' || field === 'receivedQty' || field === 'soldQty') {
+          const val = parseInt(target.value, 10);
+          if (!isNaN(val) && val >= 0) {
+            item[field] = val;
+          }
+        } else {
+          item[field] = target.value;
+        }
+
+        saveToStorage();
+        // Update summary without full re-render to keep focus
+        updateSummaryOnly();
+      };
+
+      // Click handler for add/remove/delete buttons
+      const clickHandler = (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        // Add sale record
+        if (btn.classList.contains('add-sale')) {
+          e.preventDefault();
+          const itemIdx = parseInt(btn.dataset.item, 10);
+          const item = inventoryData[activeBoxKey].items[itemIdx];
+          if (!item) return;
+          const { dates, sos } = normalizeSales(item);
+          dates.push('');
+          sos.push('');
+          item.dateSold = dates;
+          item.so = sos;
+          saveToStorage();
+          renderTable();
+          renderSummary();
+          return;
+        }
+
+        // Remove a sale record
+        if (btn.classList.contains('remove-sale')) {
+          e.preventDefault();
+          const itemIdx = parseInt(btn.dataset.item, 10);
+          const saleIdx = parseInt(btn.dataset.idx, 10);
+          const item = inventoryData[activeBoxKey].items[itemIdx];
+          if (!item) return;
+          const { dates, sos } = normalizeSales(item);
+          dates.splice(saleIdx, 1);
+          sos.splice(saleIdx, 1);
+          item.dateSold = dates;
+          item.so = sos;
+          saveToStorage();
+          renderTable();
+          renderSummary();
+          return;
+        }
+
+        // Delete entire item
+        if (btn.classList.contains('delete-item')) {
+          e.preventDefault();
+          const itemIdx = parseInt(btn.dataset.item, 10);
+          if (!inventoryData[activeBoxKey].items[itemIdx]) return;
+          if (confirm('Delete this item permanently?')) {
+            inventoryData[activeBoxKey].items.splice(itemIdx, 1);
+            saveToStorage();
+            renderTable();
+            renderSummary();
+            showToast('Item deleted');
+          }
+          return;
+        }
+      };
+
+      tbody._listener = inputHandler;
+      tbody._clickListener = clickHandler;
+      tbody.addEventListener('input', inputHandler);
+      tbody.addEventListener('click', clickHandler);
+    }
+
+    function updateSummaryOnly() {
+      const sums = computeBoxSums(activeBoxKey);
+      document.getElementById('boxReceived').innerText = sums.received;
+      document.getElementById('boxSold').innerText = sums.sold;
+      document.getElementById('boxRemaining').innerText = sums.remaining;
+
+      const global = computeGlobalSums();
+      document.getElementById('globalReceived').innerText = global.totalReceived;
+      document.getElementById('globalSold').innerText = global.totalSold;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderSummary();
+      renderTable();
+    }
+
+    // ============================================================
+    //  ADD NEW ITEM
+    // ============================================================
+    function addNewItem() {
+      const newItem = {
+        itemCode: '',
+        description: '',
+        barcode: '',
+        remainingQty: 0,
+        receivedQty: 0,
+        dateSold: [],
+        so: [],
+        soldQty: 0
+      };
+      inventoryData[activeBoxKey].items.push(newItem);
+      saveToStorage();
+      renderTable();
+      renderSummary();
+      // Scroll to bottom of table
+      const wrapper = document.getElementById('tableWrapper');
+      wrapper.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      showToast('New item added — fill in the details');
+    }
+
+    // ============================================================
+    //  EXPORT / IMPORT / RESET
+    // ============================================================
+    function exportJSON() {
+      const dataStr = JSON.stringify(inventoryData, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cardland_inventory_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Inventory exported as JSON');
+    }
+
+    function importJSON(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== 'object') throw new Error('Invalid format');
+          // Basic validation: check that box keys have items arrays
+          for (const key of Object.keys(imported)) {
+            if (!imported[key].items || !Array.isArray(imported[key].items)) {
+              throw new Error(`Box "${key}" missing items array`);
+            }
+          }
+          inventoryData = imported;
+          saveToStorage();
+          // Ensure activeBoxKey exists
+          if (!inventoryData[activeBoxKey]) {
+            activeBoxKey = Object.keys(inventoryData)[0];
+          }
+          renderAll();
+          showToast('Inventory imported successfully');
+        } catch (err) {
+          showToast('⚠ Import failed: ' + err.message, true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToOriginal() {
+      if (!confirm('Reset all data to the original spreadsheet values? Your current edits will be lost.')) return;
+      inventoryData = deepClone(ORIGINAL_DATA);
+      saveToStorage();
+      activeBoxKey = 'BOX #1';
+      renderAll();
+      showToast('Reset to original data');
+    }
+
+    // ============================================================
+    //  INIT
+    // ============================================================
+    function init() {
+      // Try loading from storage
+      const stored = loadFromStorage();
+      if (stored) {
+        inventoryData = stored;
+        // Validate that stored data has all boxes
+        for (const key of Object.keys(ORIGINAL_DATA)) {
+          if (!inventoryData[key]) {
+            inventoryData = deepClone(ORIGINAL_DATA);
+            break;
+          }
+        }
+        // Ensure activeBoxKey exists
+        if (!inventoryData[activeBoxKey]) {
+          activeBoxKey = Object.keys(inventoryData)[0];
+        }
+      } else {
+        inventoryData = deepClone(ORIGINAL_DATA);
+      }
+
+      renderAll();
+
+      // Toolbar listeners
+      document.getElementById('btnAddItem').addEventListener('click', addNewItem);
+      document.getElementById('btnExport').addEventListener('click', exportJSON);
+      document.getElementById('btnReset').addEventListener('click', resetToOriginal);
+
+      const fileInput = document.getElementById('fileImport');
+      document.getElementById('btnImport').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          importJSON(e.target.files[0]);
+          fileInput.value = '';
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
